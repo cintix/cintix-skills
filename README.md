@@ -24,6 +24,10 @@ Design or refactor applications into a modular monolith with feature-module owne
 
 Set up a project for the [Zed editor](https://zed.dev) — auto-detects Java, .NET/C#, PHP, C++, or PlatformIO/Arduino and creates the right LSP and formatter config files.
 
+### `update-projects`
+
+Find every git repository at or below the current directory (or a given path) and pull them all — fast-forward when possible, merge only when provably conflict-free, and never discard local work. Reports a per-repo summary.
+
 ## Install
 
 Claude Code discovers personal skills at `~/.claude/skills/<skill-name>/SKILL.md`.
@@ -36,13 +40,14 @@ mkdir -p ~/.claude/skills
 
 ln -s ~/Projects/cintix-skills/zed-project ~/.claude/skills/zed-project
 ln -s ~/Projects/cintix-skills/modular-hybrid-architecture ~/.claude/skills/modular-hybrid-architecture
+ln -s ~/Projects/cintix-skills/update-projects ~/.claude/skills/update-projects
 ```
 
 If a skill already exists at the destination, remove or move it first — a copy will not receive updates.
 
 If your setup does not follow directory symlinks, copy the two skill folders into `~/.claude/skills/` instead, and re-copy them after pulling changes.
 
-Restart Claude Code or start a new session. The skills are then available as `/zed-project` and `/modular-hybrid-architecture`.
+Restart Claude Code or start a new session. The skills are then available as `/zed-project`, `/modular-hybrid-architecture` and `/update-projects`.
 
 ## Update
 
@@ -69,6 +74,9 @@ zed-project/
 modular-hybrid-architecture/
   SKILL.md            # concise entry point
   references/         # detailed rules, loaded on demand
+
+update-projects/
+  SKILL.md
 
 scripts/
   validate-skills.sh
